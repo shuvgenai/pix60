@@ -1,0 +1,41 @@
+# Pix60 on a server with your own domain and automatic HTTPS (AWS EC2/Lightsail, any VPS).
+# Caddy sits in front, gets a Let's Encrypt certificate by itself, and forwards to Pix60.
+#
+# Before starting:
+#   1. Point your domain's DNS A record at this server's public IP.
+#   2. Open ports 80 and 443 in the firewall / security group (NOT 3000: Pix60 is not published).
+#   3. Create a file named .env next to this one:
+#        PIX60_DOMAIN=pix60.example.com
+#        PIX60_ADMIN_PASSWORD=choose-a-long-password     # optional; leave out to use the one-time setup token
+#   Start:  docker compose -f docker-compose.server.yml up -d
+#   Token:  docker compose -f docker-compose.server.yml logs pix60     (only if you did not set a password)
+services:
+  pix60:
+    image: ${PIX60_IMAGE:-ghcr.io/shuvgenai/pix60:latest}
+    container_name: pix60
+    expose:
+      - "3000"
+    environment:
+      PIX60_PUBLIC: "1"
+      PIX60_ADMIN_PASSWORD: "${PIX60_ADMIN_PASSWORD:-}"
+    volumes:
+      - pix60-data:/app/data
+    shm_size: 1gb
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    container_name: pix60-caddy
+    command: caddy reverse-proxy --from ${PIX60_DOMAIN:?Set PIX60_DOMAIN in .env} --to pix60:3000
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy-data:/data
+    depends_on:
+      - pix60
+    restart: unless-stopped
+
+volumes:
+  pix60-data:
+  caddy-data:

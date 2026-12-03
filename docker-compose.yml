@@ -1,0 +1,28 @@
+# Pix60 — self-host. Normally written for you by the installer (scripts/install/install.ps1 | install.sh).
+# Start: docker compose up -d      Open: http://pix60.localhost
+#
+# PIX60_BIND  127.0.0.1 = only this computer (default). 0.0.0.0 = reachable from the network (set PIX60_PUBLIC=1 too).
+# PIX60_PORT  80 by default. The installer falls back to 8080 / 3000 if 80 is taken.
+# PIX60_IMAGE image to run.
+# PIX60_PUBLIC=1 when the port is reachable from outside this computer. The app then stays locked until an admin
+#             password exists. Set PIX60_ADMIN_PASSWORD (8+ chars) to seed it, or read the one-time token from `docker logs pix60`.
+# Servers with a domain + HTTPS: use docker-compose.server.yml (Caddy) or docker-compose.coolify.yml instead.
+services:
+  pix60:
+    image: ${PIX60_IMAGE:-ghcr.io/shuvgenai/pix60:latest}
+    container_name: pix60
+    ports:
+      - "${PIX60_BIND:-127.0.0.1}:${PIX60_PORT:-80}:3000"
+    environment:
+      # Local-only opt-in. Cancelled automatically when PIX60_BIND is not a loopback address.
+      PIX60_LOCAL_ONLY: "${PIX60_LOCAL_ONLY:-1}"
+      PIX60_BIND: "${PIX60_BIND:-127.0.0.1}"
+      PIX60_PUBLIC: "${PIX60_PUBLIC:-}"
+      PIX60_ADMIN_PASSWORD: "${PIX60_ADMIN_PASSWORD:-}"
+    volumes:
+      - pix60-data:/app/data
+    shm_size: 1gb
+    restart: unless-stopped
+
+volumes:
+  pix60-data:

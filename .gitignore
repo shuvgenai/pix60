@@ -1,0 +1,102 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js
+.next/
+out/
+build/
+
+# Environment — NEVER commit secrets
+.env*.local
+.env
+.env.local.bak.*
+# Any other .env copy (e.g. .env.local_copy.txt holds live API keys) — only the example is tracked
+.env.*
+!.env.example
+
+# Workspace data (generated at runtime)
+workspace/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Probe artifacts — kept locally, never commit
+scripts/probe-result.json
+
+# One-time JSON→Postgres migration failure log
+failed_records.json
+
+# Backup files
+*.bak
+*.bak*
+
+# Runtime job output
+data/jobs/
+data/pipeline.json
+
+# Self-host: database + encryption key (NEVER commit — .secret decrypts every stored API key)
+data/pix60.db
+data/pix60.db-wal
+data/pix60.db-shm
+data/.secret
+data/.secret.bad-*
+data/.setup-token
+
+# Personal / per-install data. Never ship: a new install generates its own blank profile and default agent files.
+# (data/library/brand/ — the Pix60 platform logos — stays tracked.)
+data/profile/
+data/agents/
+data/memory/
+data/_theme-verify/
+data/evals/
+
+# `pix60 start` runtime files
+data/.pix60.pid
+data/pix60.log
+
+# Dry-run invite email preview (data/mail-preview/last-email.{html,txt})
+data/mail-preview/
+
+# Error screenshots / misc
+errorfix/
+Tobepublished/
+
+# Test render artifacts
+golden/
+
+# Removed Supabase auth backup (Phase 0 cleanup)
+_backup_supabase_auth/
+
+# Pre-multitenant data snapshot
+data_backup_pre_multitenant/
+
+# Local git worktrees (isolated dev workspaces)
+.worktrees/
+.scratch/
+
+# Subagent-driven-development ledger/briefs/reports (scratch, not repo content)
+.superpowers/sdd/
+
+# Large local reference media — never commit, bloats history
+pix_docs/IMG_5776.MOV
+pix_docs/sample-30s.mp4
+
+# Pre-migration DB safety-net dumps — local only
+backups/
+
+# Live agent memory — runtime state, not repo content
+data/agents/**/MEMORY.md
+
+# Local convenience script
+start-pix60.bat

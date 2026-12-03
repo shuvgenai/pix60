@@ -1,0 +1,23 @@
+# Pix60 on Coolify: Application type "Docker Compose", this file, built from the repo's Dockerfile.
+# Coolify's proxy provides the domain and HTTPS; nothing is published on the host.
+#
+# In Coolify: set the domain on the "pix60" service (https://pix60.example.com:3000), and add
+#   PIX60_ADMIN_PASSWORD  (optional, 8+ characters; leave empty to use the one-time setup token from the logs)
+# The "pix60-data" volume holds everything (database, encryption key, jobs, brand files). Back it up.
+services:
+  pix60:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    expose:
+      - "3000"
+    environment:
+      PIX60_PUBLIC: "1"
+      PIX60_ADMIN_PASSWORD: "${PIX60_ADMIN_PASSWORD:-}"
+    volumes:
+      - pix60-data:/app/data
+    shm_size: 1gb
+    restart: unless-stopped
+
+volumes:
+  pix60-data:

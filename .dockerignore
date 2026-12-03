@@ -1,0 +1,29 @@
+node_modules
+.next
+.git
+.github
+.worktrees
+.scratch
+.superpowers
+.claude
+.remember
+.env*
+docs
+pix_docs
+Agents_Prompts
+Tobepublished
+backups
+data
+data_backup_pre_multitenant
+drizzle-pg-legacy
+src/app/api/debug-*
+golden
+workspace
+Blogandhosting
+Pix60prd
+New folder
+New folder (2)
+*.log
+*.bak*
+tsconfig.tsbuildinfo
+docker-compose.yml
